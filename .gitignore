@@ -1,0 +1,16 @@
+# 비밀 정보 — 절대 올리지 않음
+.env
+.kis_token_real.json
+
+# 원장·백업 (계좌 운용 내역, 옛 노트북에 키 포함)
+state/
+*.bak
+*.zip
+._*
+
+# 리서치 자료 (논문 PDF 등 저작권 자료)
+CPPI 전략 리서치/
+
+# 기타
+__pycache__/
+.ipynb_checkpoints/
