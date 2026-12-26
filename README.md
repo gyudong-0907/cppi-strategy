@@ -1,6 +1,6 @@
 # CPPI 주간 리밸런싱 (SPY / BIL)
 
-**[대시보드 보기](https://gajacorea97-lang.github.io/cppi-strategy/)** · [팩트시트 보기](https://gajacorea97-lang.github.io/cppi-strategy/factsheet.html)
+**[대시보드 보기](https://gyudong-0907.github.io/cppi-strategy/)** · [팩트시트 보기](https://gyudong-0907.github.io/cppi-strategy/factsheet.html)
 
 SPY(위험자산)와 BIL(초단기 국채)로 운용하는 CPPI(Constant Proportion Portfolio Insurance) 전략입니다.
 한국투자증권 KIS Open API로 시세를 받아 매주 주문 수량을 계산하고, 운용 현황을 HTML 대시보드로 만듭니다.
