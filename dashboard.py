@@ -107,7 +107,7 @@ def build_factsheet(weekly, flows, cycles, out_path, fr=0.90, m=4.0, daily=None,
                     events=(), notes=(), week_notes=None, author=""):
     """제출용 팩트시트 — 헤드라인·코멘트·특이사항은 직접 쓴 글이 들어가는 자리
     events: [("2026-12-15", "cushion 최저"), ...]  차트에 주석으로 표시 (사이클 시작은 자동)
-    notes: ["12/04 주문 실수 ...", ...]          운용상 특이사항(공시)
+    notes: ["규칙과 다르게 처리한 거래 ...", ...]   운용상 특이사항 (비어 있으면 칸 자체를 숨김)
     week_notes: {"2026-12-04": "사이클 2 시작", ...} 주간 기록 '비고' 칸"""
     data = _payload(weekly, flows, cycles, fr, m, daily, perf_data)
     data["fs"] = _memo(flows, daily, title, org, comment, events, notes, week_notes, headline, author)
@@ -461,7 +461,8 @@ $('#t-week').innerHTML = `<tr><th class="name">주차</th><th>체결일</th><th>
       <td>${pct(r.cushion / r.V)}</td><td>${pct(r.tgt)}</td><td>${ord(r.o_spy)}</td><td>${ord(r.o_bil)}</td><td>${pct(r.w_spy)}</td><td class="l">${esc(note)}</td></tr>`; }).join('');
 
 /* 특이사항 · 각주 */
-$('#notes').innerHTML = FS.notes.length ? FS.notes.map(n => `<li>${esc(n)}</li>`).join('') : '<li>해당 없음</li>';
+if (FS.notes.length) $('#notes').innerHTML = FS.notes.map(n => `<li>${esc(n)}</li>`).join('');
+else $('#notes').closest('.card').remove();
 
 /* 비중 변화: 주간 막대(주문 후) / 일간 선(종가 기준, 리밸런싱 사이 비중 이동) */
 let WV = 'bar';
@@ -900,7 +901,8 @@ $('#t-div').innerHTML = `<tr><th class="name">분배락일</th><th>종목</th><t
   : '<tr><td colspan="6">아직 없음</td></tr>');
 
 /* 특이사항 · 주석 */
-$('#notes').innerHTML = FS.notes.length ? FS.notes.map(n => `<li>${esc(n)}</li>`).join('') : '<li>없음</li>';
+if (FS.notes.length) $('#notes').innerHTML = FS.notes.map(n => `<li>${esc(n)}</li>`).join('');
+else { const box = $('#notes').parentElement, sec = box.parentElement; box.remove(); sec.style.gridTemplateColumns = '1fr'; }
 $('#fn').innerHTML = [
   `수익률은 시간가중수익률(TWR): 일간 수익률 = 당일 NAV ÷ (전일 NAV + 당일 투입) − 1 을 이어 붙여 분할 투입 효과를 제거. 투입 원금 대비 손익(금액가중)은 ${spct(X.mwr)}.`,
   `NAV = SPY·BIL 종가 평가액 + 현금. 분배금은 운용사(SSGA) 발표 금액을 분배락일에 원천징수 15% 차감 후 미수로 반영.`,
